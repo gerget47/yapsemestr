@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переводчик</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+    <!-- Страница приветствия -->
+    <div id="welcomeBlock" class="welcome-block">
+        <div class="welcome-form">
+            <h1>Добро пожаловать</h1>
+            <p>Введите ваше имя</p>
+            <input type="text" id="userNameField" placeholder="Имя">
+            <button id="enterButton">Далее</button>
+        </div>
+    </div>
+
+    <!-- Главная страница -->
+    <div id="mainBlock" class="main-block" style="display: none;">
+        
+        <div class="top-bar">
+            <h2>Переводчик</h2>
+            <div class="greeting">Привет, <span id="userNameSpan"></span>!</div>
+        </div>
+
+        <div class="three-cols">
+            
+            <!-- Левая колонка -->
+            <div class="col">
+                <div class="col-header">Рисование</div>
+                <canvas id="drawCanvas" width="380" height="280"></canvas>
+                <div class="btn-group">
+                    <button id="saveCanvasBtn">Сохранить</button>
+                    <button id="clearCanvasBtn">Очистить</button>
+                </div>
+            </div>
+
+            <!-- Средняя колонка -->
+            <div class="col">
+                <div class="col-header">Перевод слов</div>
+                <input type="text" id="wordField" placeholder="Введите слово">
+                <button id="translateWordBtn">Перевести</button>
+                
+                <div class="sub-header">Язык</div>
+                <select id="langSelectBox">
+                    <option value="en|ru">Английский - Русский</option>
+                    <option value="ru|en">Русский - Английский</option>
+                </select>
+
+                <hr>
+
+                <div class="col-header">Распознавание текста</div>
+                <input type="text" id="imageUrlField" placeholder="Ссылка на картинку">
+                <select id="ocrLangBox">
+                    <option value="eng">Английский</option>
+                    <option value="rus">Русский</option>
+                </select>
+                <button id="recognizeBtn">Распознать</button>
+                <div id="ocrResultBlock"></div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="col">
+                <div class="col-header">История переводов</div>
+                <div class="history-btns">
+                    <button id="exportCsvBtn">Скачать CSV</button>
+                    <button id="clearHistoryBtn">Очистить</button>
+                </div>
+                <div class="check-line">
+                    <input type="checkbox" id="sortCheckBox">
+                    <label>Сортировка по алфавиту</label>
+                </div>
+                <div class="table-wrapper">
+                    <table id="historyTable">
+                        <thead>
+                            <tr><th>Слово</th><th>Перевод</th></tr>
+                        </thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

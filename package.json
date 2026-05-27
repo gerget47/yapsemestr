@@ -1,0 +1,11 @@
+{
+  "name": "translator-app",
+  "version": "1.0.0",
+  "description": "Simple translator",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "",
+  "license": "ISC"
+}
